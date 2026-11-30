@@ -115,9 +115,17 @@ Vercel's free plan doesn't allow commercial use, so pick one:
 
 ## B4. Content **(you)**
 
-- [ ] Contact details (email, phone, social links) in `lib/site-config.ts` (send them over and they'll be added).
-- [ ] Read **Privacy** and **Terms** (`/privacy`, `/terms`), ideally with someone who knows the rules where the business operates, since employee names, emails and availability are stored.
-- [ ] Pricing for the home page, once decided (per business per month).
+- [ ] Contact details (email, phone, social links) in `lib/site-config.ts` (send them over and they'll be added). Until then the Contact page shows the form only, which sends to `CONTACT_INBOX_EMAIL` (decided 2026-11-29).
+- [x] Privacy and Terms checked against what the app really does (2026-11-29): service providers named, US storage, 30-day deletion, fees and free trial, age, liability cap.
+- [ ] **Legal name and state** in the Terms: who runs TeamVory (your name "doing business as TeamVory", or a company once registered) and which state's laws apply. Ideally have someone who knows the rules where you operate read **Privacy** and **Terms** at the same time.
+- [x] Pricing on the home page (`lib/site-config.ts` → `pricing`): $1.99 per active employee a month, $10 minimum, 14-day free trial, no card needed.
+
+## B5. Billing **(on hold until the public launch)**
+
+Nothing charges businesses yet: a trial never ends by itself. Before the first business pays:
+
+- [ ] Decide how to collect: a monthly invoice or payment link (Stripe or Square, no code needed), or card payments built into the app (a new milestone).
+- [ ] Move to a hosting plan that allows commercial use (B2) before charging anyone.
 
 ---
 

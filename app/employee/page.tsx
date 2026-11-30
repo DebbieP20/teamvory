@@ -72,7 +72,7 @@ export default async function EmployeeHome() {
                         done && "opacity-60",
                       )}
                     >
-                      <div className="w-24 shrink-0 font-semibold">
+                      <div className="w-28 shrink-0 font-semibold whitespace-nowrap">
                         {s.date === now.date ? "Today" : formatDay(s.date)}
                       </div>
                       <div className="min-w-0 flex-1">

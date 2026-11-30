@@ -13,7 +13,8 @@ export default function TermsPage() {
       <p>
         These terms are an agreement between TeamVory and the business that creates an account
         (&ldquo;you&rdquo;), and also apply to the people that business invites. By using TeamVory you
-        agree to them.
+        agree to them. You must be at least 18 to create a business account, and old enough to work
+        where you live to join as an employee.
       </p>
 
       <h2>The service</h2>
@@ -50,11 +51,23 @@ export default function TermsPage() {
         <li>send spam through the service, or overload it on purpose.</li>
       </ul>
 
-      <h2>Fees</h2>
-      <p>
-        TeamVory will be offered as a monthly subscription per business. Prices will be published
-        before any charges begin, and we&apos;ll give account owners notice before prices change.
-      </p>
+      <h2>Fees and free trial</h2>
+      <ul>
+        <li>
+          TeamVory is a monthly subscription per business, priced per active employee with a
+          monthly minimum, as shown on our{" "}
+          <Link href="/#pricing" className="font-semibold text-teal-dark hover:underline">
+            home page
+          </Link>
+          .
+        </li>
+        <li>New businesses get a 14-day free trial. No credit card is needed to start.</li>
+        <li>
+          We won&apos;t charge you anything without first agreeing with you how and when you&apos;ll
+          pay. If you don&apos;t want to continue after the trial, you owe nothing.
+        </li>
+        <li>We&apos;ll give account owners at least 30 days&apos; notice before prices change.</li>
+      </ul>
 
       <h2>Your responsibilities as an employer</h2>
       <p>
@@ -71,14 +84,22 @@ export default function TermsPage() {
 
       <h2>Ending your account</h2>
       <p>
-        You can close your account at any time. We may suspend accounts that break these terms.
-        After closing, your data is handled as described in the Privacy Policy.
+        You can close your account at any time by{" "}
+        <Link href="/contact" className="font-semibold text-teal-dark hover:underline">
+          contacting us
+        </Link>
+        . Ask before closing if you&apos;d like a copy of your data. We may suspend accounts that
+        break these terms, or that stay unused and unpaid after the free trial, after telling the
+        owner by email. After closing, your data is handled as described in the Privacy Policy.
       </p>
 
       <h2>Limits of liability</h2>
       <p>
-        TeamVory is provided &ldquo;as is&rdquo;. To the extent the law allows, we aren&apos;t liable for
-        indirect losses, such as lost profits, caused by using or being unable to use the service.
+        TeamVory is provided &ldquo;as is&rdquo;, without warranties of any kind. To the extent the
+        law allows, we aren&apos;t liable for indirect losses, such as lost profits or lost data,
+        caused by using or being unable to use the service, and our total liability is limited to
+        the amount you paid us in the 12 months before the claim. Please keep your own copy of
+        anything important, for example by downloading schedules and reports.
       </p>
 
       <h2>Changes to these terms</h2>

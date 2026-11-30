@@ -61,7 +61,12 @@ export function SiteHeader() {
           <ul className="flex flex-col py-2">
             {siteConfig.nav.map((item) => (
               <li key={item.href}>
-                <NavLink href={item.href} active={pathname === item.href} className="block py-3 text-base">
+                <NavLink
+                  href={item.href}
+                  active={pathname === item.href}
+                  className="block py-3 text-base"
+                  onClick={() => setOpen(false)}
+                >
                   {item.label}
                 </NavLink>
               </li>
@@ -85,16 +90,19 @@ function NavLink({
   href,
   active,
   className,
+  onClick,
   children,
 }: {
   href: string;
   active: boolean;
   className?: string;
+  onClick?: () => void;
   children: React.ReactNode;
 }) {
   return (
     <Link
       href={href}
+      onClick={onClick}
       aria-current={active ? "page" : undefined}
       className={cn(
         "rounded-md px-3 py-2 text-sm font-medium text-navy/80 transition-colors hover:text-teal-dark",

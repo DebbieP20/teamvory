@@ -8,6 +8,7 @@ export const siteConfig = {
 
   nav: [
     { href: "/how-it-works", label: "How it works" },
+    { href: "/#pricing", label: "Pricing" },
     { href: "/about", label: "About" },
     { href: "/contact", label: "Contact" },
   ],
@@ -16,6 +17,14 @@ export const siteConfig = {
     { href: "/privacy", label: "Privacy" },
     { href: "/terms", label: "Terms" },
   ],
+
+  // Shown on the home page. Nothing is charged automatically yet: billing is
+  // arranged with each business before the public launch (launch checklist, B5).
+  pricing: {
+    perEmployee: 1.99,
+    minimum: 10,
+    trialDays: 14,
+  },
 
   // Public contact details. On hold until the owner has created them
   // (technical plan, section 7). Anything left null is simply not shown.
