@@ -22,35 +22,35 @@ Items marked **(you)** need your accounts or decisions.
 
 ## A1. Accounts **(you)**
 
-- [ ] **Vercel**: sign up with your GitHub account (Hobby plan).
-- [ ] **Neon**: sign up (Free plan). Create a project in **US East** (close to the business's time zone, America/New_York).
-- [ ] **Gmail**: create a new Google account just for TeamVory (for example `teamvory.app@gmail.com`), not your personal one.
+- [x] **Vercel**: sign up with your GitHub account (Hobby plan).
+- [x] **Neon**: sign up (Free plan). Create a project in **US East** (close to the business's time zone, America/New_York).
+- [x] **Gmail**: create a new Google account just for TeamVory (for example `teamvory.app@gmail.com`), not your personal one.
 
 ## A2. Gmail app password **(you)**
 
 An app password lets TeamVory send email from that Gmail account and do nothing else. You can delete it at any time.
 
-1. [ ] Sign in to the new Gmail account. Open **myaccount.google.com → Security** and turn on **2-Step Verification**.
-2. [ ] Open **myaccount.google.com/apppasswords**, type the name `TeamVory` and choose **Create**.
-3. [ ] Google shows a 16-letter password. Paste it **only** into Vercel (step A4), never in a chat, an email or GitHub. Spaces don't matter.
+1. [x] Sign in to the new Gmail account. Open **myaccount.google.com → Security** and turn on **2-Step Verification**.
+2. [x] Open **myaccount.google.com/apppasswords**, type the name `TeamVory` and choose **Create**.
+3. [x] Google shows a 16-letter password. Paste it **only** into Vercel (step A4), never in a chat, an email or GitHub. Spaces don't matter.
 
 How the emails look: team emails show **"*Business name* via TeamVory"** as the sender (from the Gmail address), and when an employee replies, the reply goes to the business owner. Password reset emails show "TeamVory".
 
 ## A3. Database (Neon)
 
-- [ ] In Neon, copy two connection strings for the `main` branch:
+- [x] In Neon, copy two connection strings for the `main` branch:
   - **Pooled** (host contains `-pooler`): this is `DATABASE_URL`.
   - **Direct** (no `-pooler`): this is `DIRECT_URL`, used only for migrations.
-- [ ] Make a second Neon branch called `preview` for Vercel preview deployments, so test deploys never touch real data.
-- [ ] Backups: Neon keeps a restore history (point-in-time restore). Check how far back the free plan goes and note it here: ______.
+- [x] Make a second Neon branch called `preview` for Vercel preview deployments, so test deploys never touch real data.
+- [x] Backups: Neon keeps a restore history (point-in-time restore). On the free plan it goes back **6 hours** (up to 1 GB of changes), plus 1 manual snapshot (checked 2026-11-29; confirm under Neon → Settings → Instant restore). Take a manual snapshot before big changes.
 
 The online database starts **empty**: no practice data goes online. The first owner signs up at `/signup`, then invites the team.
 
 ## A4. Vercel project
 
-- [ ] **Add New → Project → Import** `DebbieP20/teamvory`. Framework: Next.js (detected). The build runs `npm run vercel-build`, which applies database migrations and then builds.
-- [ ] Note the address Vercel gives the project (for example `https://teamvory.vercel.app`).
-- [ ] **Environment variables** (Settings → Environment Variables). Use new secrets, never the ones from your computer:
+- [x] **Add New → Project → Import** `DebbieP20/teamvory`. Framework: Next.js (detected). The build runs `npm run vercel-build`, which applies database migrations and then builds.
+- [x] Note the address Vercel gives the project (for example `https://teamvory.vercel.app`).
+- [x] **Environment variables** (Settings → Environment Variables). Use new secrets, never the ones from your computer:
 
 | Name | Production | Preview |
 |---|---|---|
@@ -64,18 +64,18 @@ The online database starts **empty**: no practice data goes online. The first ow
 | `GMAIL_APP_PASSWORD` | the app password from A2 | leave empty |
 | `CONTACT_INBOX_EMAIL` | the TeamVory Gmail address | leave empty |
 
-- [ ] Leave `RESEND_API_KEY` and `EMAIL_FROM` empty for now (they're for stage B).
-- [ ] **Never set** `RATE_LIMITS`, `EMAIL_CAPTURE_FILE` or `CONTACT_MAX_PER_HOUR` online. They're for the automated tests, and the live site ignores the first two anyway.
-- [ ] **Deploy.**
+- [x] Leave `RESEND_API_KEY` and `EMAIL_FROM` empty for now (they're for stage B).
+- [x] **Never set** `RATE_LIMITS`, `EMAIL_CAPTURE_FILE` or `CONTACT_MAX_PER_HOUR` online. They're for the automated tests, and the live site ignores the first two anyway.
+- [x] **Deploy.**
 - [ ] **Cron**: `vercel.json` runs `/api/cron/daily` every day at 13:00 UTC (9 AM in summer, 8 AM in winter, New York time). Check it appears under **Settings → Cron Jobs**. Vercel sends `CRON_SECRET` with it automatically.
 
 ## A5. Smoke test
 
 On the live site, with real email:
 
-- [ ] `/api/health` shows `{"status":"ok","database":"ok"}`.
-- [ ] Sign up as the owner. Create the business.
-- [ ] Invite one employee using a real inbox. The invitation **email arrives** from "*Business* via TeamVory" (check spam too) and the link works.
+- [x] `/api/health` shows `{"status":"ok","database":"ok"}`.
+- [x] Sign up as the owner. Create the business.
+- [x] Invite one employee using a real inbox. The invitation **email arrives** from "*Business* via TeamVory" (check spam too) and the link works.
 - [ ] **Forgot password** sends a working reset email.
 - [ ] Set up next week's shifts, **Build schedule**, **Publish**: the employee gets the schedule email and sees it under My schedule on their phone. **Reply** to that email: the reply reaches the owner.
 - [ ] Download the PDF and PNG from **Reports**.
