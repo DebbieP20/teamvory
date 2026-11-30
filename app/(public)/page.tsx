@@ -207,7 +207,7 @@ function Pricing() {
       tone="gray"
       className="scroll-mt-16"
       title="Simple pricing"
-      intro="One plan with everything included. You only pay for the people on this season's team."
+      intro="One plan with everything included. You only pay for your active employees."
     >
       <div className="grid overflow-hidden rounded-2xl border bg-white shadow-xl shadow-navy/5 lg:grid-cols-[1fr_1.1fr]">
         <div className="border-t-4 border-teal p-6 sm:p-10 lg:border-t-0 lg:border-l-4">
@@ -246,9 +246,6 @@ function Pricing() {
               </li>
             ))}
           </ul>
-          <p className="mt-6 text-sm text-slate-300">
-            Only active employees count. People you keep on file for next season are free.
-          </p>
           <div className="mt-8 border-t border-white/15 pt-6">
             <p className="font-heading font-semibold text-white">Have questions? We&apos;re here to help.</p>
             <p className="mt-1 text-sm text-slate-300">
