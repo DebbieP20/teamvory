@@ -211,7 +211,11 @@ function Pricing() {
     >
       <div className="grid overflow-hidden rounded-2xl border bg-white shadow-xl shadow-navy/5 lg:grid-cols-[1fr_1.1fr]">
         <div className="border-t-4 border-teal p-6 sm:p-10 lg:border-t-0 lg:border-l-4">
-          <p className="font-heading text-sm font-semibold tracking-wide text-teal-dark uppercase">TeamVory</p>
+          {/* The wordmark as in the logo: navy "Team", teal-gradient "Vory". */}
+          <p className="font-heading text-2xl font-semibold text-navy">
+            Team
+            <span className="bg-linear-to-r from-[#14B8A6] to-[#2DD4BF] bg-clip-text text-transparent">Vory</span>
+          </p>
           <p className="mt-3 flex flex-wrap items-baseline gap-x-2 text-navy">
             <span className="font-heading text-5xl font-semibold">{money(perEmployee)}</span>
             <span className="text-muted-foreground">/ active employee / month</span>
