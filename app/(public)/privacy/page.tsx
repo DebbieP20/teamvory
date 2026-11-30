@@ -31,8 +31,9 @@ export default function PrivacyPage() {
       <h2>What we collect</h2>
       <ul>
         <li>
-          <strong>Account details:</strong> name, email address, an optional phone number, and a
-          securely scrambled (hashed) version of your password. We never see your actual password.
+          <strong>Account details:</strong> name, email address, role (owner, manager or employee)
+          and a securely scrambled (hashed) version of your password. We never see your actual
+          password.
         </li>
         <li>
           <strong>Scheduling information:</strong> availability, time off and notes you add,
@@ -73,10 +74,22 @@ export default function PrivacyPage() {
           availability, hours, email or phone number.
         </li>
         <li>
-          We use trusted service providers to run TeamVory, such as hosting, database and email
-          providers. They only process data on our behalf.
+          We use trusted service providers to run TeamVory: Vercel (website hosting), Neon
+          (database) and Google (sending email). They only process data on our behalf to run the
+          service. Data is stored in the United States.
+        </li>
+        <li>
+          We may share information if the law requires it, for example to answer a valid legal
+          request.
         </li>
       </ul>
+
+      <h2>Employers and employee data</h2>
+      <p>
+        When a business invites its staff, that business decides what is entered about its team and
+        is responsible for having the right to add it. We process that information on the
+        business&apos;s behalf and follow its instructions, within this policy.
+      </p>
 
       <h2>Cookies</h2>
       <p>
@@ -88,15 +101,18 @@ export default function PrivacyPage() {
       <p>
         Business and scheduling data is kept while the business has an account, so that past
         schedules and hour reports stay correct. When a business closes its account, its data is
-        deleted within a reasonable time, except where we must keep it by law. Contact form messages
+        deleted within 30 days, except where we must keep it by law. Our database provider keeps
+        a short rolling backup history, so deleted data can remain in backups for a few days before
+        it is gone for good. Contact form messages
         are kept as long as needed to respond and follow up.
       </p>
 
       <h2>Your choices</h2>
       <ul>
-        <li>You can see and update your own details in your profile.</li>
+        <li>You can reset your password at any time from the sign-in page.</li>
         <li>
-          Employees: your employer manages your account, so ask them first. You can also contact us.
+          Employees: your employer manages your account, so ask them to change your details first.
+          You can also contact us.
         </li>
         <li>
           You can ask us for a copy of your information, or ask us to correct or delete it, by{" "}
@@ -115,7 +131,9 @@ export default function PrivacyPage() {
       </p>
 
       <h2>Children</h2>
-      <p>TeamVory is meant for working adults and isn&apos;t directed at children.</p>
+      <p>TeamVory is meant for businesses and their staff, and isn&apos;t directed at children
+        under 13. We don&apos;t knowingly collect information from them; if you think we have,
+        contact us and we&apos;ll delete it.</p>
 
       <h2>Changes</h2>
       <p>

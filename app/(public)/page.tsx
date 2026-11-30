@@ -3,6 +3,7 @@ import {
   ArrowRightLeftIcon,
   BellRingIcon,
   CalendarOffIcon,
+  CheckIcon,
   LaptopIcon,
   PartyPopperIcon,
   SmartphoneIcon,
@@ -12,6 +13,7 @@ import Link from "next/link";
 import { BrowserFrame, PhoneFrame } from "@/components/site/screens";
 import { CtaBand, Section } from "@/components/site/sections";
 import { Button } from "@/components/ui/button";
+import { siteConfig } from "@/lib/site-config";
 import { cn } from "@/lib/utils";
 import availabilityShot from "@/public/screenshots/availability.webp";
 import dashboardShot from "@/public/screenshots/dashboard.webp";
@@ -172,8 +174,96 @@ export default function Home() {
         </ul>
       </Section>
 
+      <Pricing />
+
       <CtaBand />
     </>
+  );
+}
+
+const included = [
+  "Availability from every phone",
+  "One-click fair schedules",
+  "Open shifts and swaps",
+  "Time off and events",
+  "Automatic reminders and emails",
+  "Hour reports and downloads",
+];
+
+const money = (n: number) =>
+  new Intl.NumberFormat("en-US", { style: "currency", currency: "USD", minimumFractionDigits: n % 1 ? 2 : 0 }).format(n);
+
+/** One plan, priced per active employee, with a monthly minimum per business. */
+function Pricing() {
+  const { perEmployee, minimum, trialDays } = siteConfig.pricing;
+  const examples = [5, 8, 15].map((people) => ({
+    people,
+    total: Math.max(minimum, Math.round(people * perEmployee * 100) / 100),
+  }));
+
+  return (
+    <Section
+      id="pricing"
+      tone="gray"
+      className="scroll-mt-16"
+      title="Simple pricing"
+      intro="One plan with everything included. You only pay for the people on this season's team."
+    >
+      <div className="grid overflow-hidden rounded-2xl border bg-white shadow-xl shadow-navy/5 lg:grid-cols-[1fr_1.1fr]">
+        <div className="border-t-4 border-teal p-6 sm:p-10 lg:border-t-0 lg:border-l-4">
+          <p className="font-heading text-sm font-semibold tracking-wide text-teal-dark uppercase">TeamVory</p>
+          <p className="mt-3 flex flex-wrap items-baseline gap-x-2 text-navy">
+            <span className="font-heading text-5xl font-semibold">{money(perEmployee)}</span>
+            <span className="text-muted-foreground">/ active employee / month</span>
+          </p>
+          <p className="mt-2 text-muted-foreground">Minimum {money(minimum)} per business a month.</p>
+          <p className="mt-5 inline-flex items-center gap-1.5 rounded-full bg-mint px-3 py-1 text-sm font-semibold text-teal-dark ring-1 ring-teal/30">
+            <CheckIcon className="size-4" aria-hidden />
+            {trialDays}-day free trial · No credit card required
+          </p>
+          <Button asChild size="lg" className="mt-8 h-11 w-full font-semibold">
+            <Link href="/signup">Start your free trial</Link>
+          </Button>
+          <dl className="mt-8 grid grid-cols-3 gap-2 border-t pt-6 text-center">
+            {examples.map(({ people, total }) => (
+              <div key={people} className="rounded-lg bg-slate-50 px-2 py-3">
+                <dt className="text-xs text-muted-foreground">{people} employees</dt>
+                <dd className="mt-1 font-heading font-semibold text-navy">{money(total)}</dd>
+              </div>
+            ))}
+          </dl>
+        </div>
+
+        <div className="border-t bg-navy p-6 text-white sm:p-10 lg:border-t-0">
+          <h3 className="text-lg text-white">Everything is included</h3>
+          <ul className="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-1 xl:grid-cols-2">
+            {included.map((item) => (
+              <li key={item} className="flex gap-2.5 text-slate-200">
+                <span className="mt-0.5 grid size-5 shrink-0 place-items-center rounded-full bg-teal text-navy">
+                  <CheckIcon className="size-3.5" aria-hidden />
+                </span>
+                {item}
+              </li>
+            ))}
+          </ul>
+          <p className="mt-6 text-sm text-slate-300">
+            Only active employees count. People you keep on file for next season are free.
+          </p>
+          <div className="mt-8 border-t border-white/15 pt-6">
+            <p className="font-heading font-semibold text-white">Have questions? We&apos;re here to help.</p>
+            <p className="mt-1 text-sm text-slate-300">
+              Get in touch if you&apos;d like help getting started or want to know more about TeamVory.
+            </p>
+            <Link
+              href="/contact"
+              className="mt-3 inline-flex items-center gap-1.5 font-semibold text-teal hover:underline"
+            >
+              Contact us <ArrowRightIcon className="size-4" aria-hidden />
+            </Link>
+          </div>
+        </div>
+      </div>
+    </Section>
   );
 }
 
