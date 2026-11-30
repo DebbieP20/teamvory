@@ -3,12 +3,14 @@
 import { isAPIError } from "better-auth/api";
 import { headers } from "next/headers";
 import { redirect } from "next/navigation";
+import { after } from "next/server";
 import { auth } from "@/lib/auth";
 import { db } from "@/lib/db";
 import { errorState, type FormState } from "@/lib/form-state";
 import { clientIpHash, isRateLimited } from "@/lib/rate-limit";
 import { getMembership, getSessionUser, homePath, requireUser } from "@/lib/session";
 import { DEFAULT_PATTERNS } from "@/lib/schedule";
+import { sendSignupAlert } from "@/lib/signup-alert";
 import { sha256 } from "@/lib/tokens";
 import { safeNextPath } from "@/lib/urls";
 import {
@@ -35,7 +37,7 @@ function errorCode(error: unknown): string | undefined {
 
 /** Creates the owner's business. Used by sign-up and by onboarding. */
 async function createBusinessFor(userId: string, businessName: string) {
-  await db.business.create({
+  const business = await db.business.create({
     data: {
       name: businessName,
       // The owner picks their own shifts and covers gaps (decision 19), so their
@@ -53,7 +55,10 @@ async function createBusinessFor(userId: string, businessName: string) {
       // Starting patterns (decision 23); the owner can edit or delete them.
       shiftPatterns: { create: DEFAULT_PATTERNS.map((p) => ({ name: p.name, shifts: p.shifts })) },
     },
+    select: { id: true },
   });
+  // Tell TeamVory's own inbox, after the page has answered (the trial isn't billed yet).
+  after(() => sendSignupAlert(business.id));
 }
 
 // ---------------------------------------------------------------------------
