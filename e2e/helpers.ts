@@ -4,6 +4,8 @@ import { type Browser, expect, type Page, type TestInfo } from "@playwright/test
 export const EMAIL_FILE = ".playwright/emails.jsonl";
 /** The daily job's secret during tests (playwright.config.ts passes it to the app). */
 export const E2E_CRON_SECRET = "e2e-only-cron-secret";
+/** TeamVory's own inbox during tests (CONTACT_INBOX_EMAIL). */
+export const E2E_INBOX = "inbox@teamvory.test";
 
 /** A unique email address per test and browser project. */
 export function uniqueEmail(testInfo: TestInfo, label: string) {

@@ -1,10 +1,20 @@
 import { expect, test } from "@playwright/test";
-import { PASSWORD, field, linkIn, logIn, logOut, signUpOwner, uniqueEmail, waitForEmail } from "./helpers";
+import { readFile } from "node:fs/promises";
+import { E2E_INBOX, EMAIL_FILE, PASSWORD, field, linkIn, logIn, logOut, signUpOwner, uniqueEmail, waitForEmail } from "./helpers";
 
 test("owner signs up, logs out and logs back in", async ({ page }, testInfo) => {
   const email = uniqueEmail(testInfo, "owner");
   await signUpOwner(page, email);
   await expect(page.getByRole("main").getByText("Dana's Café")).toBeVisible();
+
+  // TeamVory's inbox hears about the new business and when its free trial ends.
+  await expect
+    .poll(async () => {
+      const lines = (await readFile(EMAIL_FILE, "utf8").catch(() => "")).split("\n").filter(Boolean);
+      const alert = lines.map((l) => JSON.parse(l)).find((e) => e.to === E2E_INBOX && e.replyTo === email);
+      return alert ? `${alert.subject} | ${/Free trial ends: .+\(14 days\)/.test(alert.text)}` : null;
+    })
+    .toBe("New business on TeamVory: Dana's Café | true");
 
   await logOut(page);
   await logIn(page, email);
